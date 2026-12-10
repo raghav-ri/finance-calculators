@@ -2,31 +2,31 @@ import type { EditorialGuideData } from '../components/EditorialGuide';
 
 export const STEP_UP_SIP_GUIDE: EditorialGuideData = {
   title: 'How Step-Up SIP Works & Mutual Fund Tax Rules in India',
-  formulaLabel: 'Monthly Step-Up Compounding Formula',
+  whatItDoes:
+    'The Step-Up SIP Calculator estimates the future value of a Systematic Investment Plan (SIP) when you automatically raise your monthly mutual fund contribution by a fixed percentage every 12 months. Unlike a flat SIP calculator, it aligns long-term wealth projections with annual salary increments and includes an optional 6% inflation toggle to measure real purchasing power in today’s Rupees.',
+  formulaLabel: 'Mathematical Formula & Variable Definitions',
   formulaExpression:
-    'Balance(m) = [Balance(m - 1) + SIP(y)] × (1 + r/12), where SIP(y) = SIP(1) × (1 + g)^(y - 1)',
-  formulaNotes:
-    'Here, r is the expected annual return rate compounded monthly, g is the annual step-up percentage applied every 12 months, and y is the investment year. When inflation adjustment (6% p.a.) is enabled, nominal corpus is discounted by (1.06)^n to reflect today’s purchasing power.',
+    'Balance(m) = [Balance(m - 1) + SIP(y)] × (1 + i),  where SIP(y) = SIP(1) × (1 + g)^(y - 1)',
+  formulaVariables: [
+    { symbol: 'SIP(1)', meaning: 'Initial monthly SIP contribution in Year 1 (in ₹).' },
+    { symbol: 'g', meaning: 'Annual step-up rate in decimal (e.g., 10% step-up = 0.10).' },
+    { symbol: 'i', meaning: 'Monthly rate of return = Expected Annual Return (r) ÷ 12 ÷ 100.' },
+    { symbol: 'y', meaning: 'Current investment year (1 to N total years), stepping up every 12 months.' },
+    { symbol: 'Balance(m)', meaning: 'Compounded corpus at the end of month m; discounted by (1.06)^(m/12) when 6% inflation adjustment is active.' },
+  ],
+  exampleTitle: 'Step-by-Step Numerical Example',
+  exampleSteps: [
+    'Inputs: Start with SIP(1) = ₹10,000/month, annual step-up g = 10%, expected return r = 12% p.a. (i = 0.01/month), and tenure = 10 years.',
+    'Year 1 contributions: ₹10,000 × 12 = ₹1,20,000. Compounded monthly at 1%, Year 1 ends at ₹1,28,093.',
+    'Year 2 step-up: Monthly SIP increases by 10% to ₹11,000/month (₹1,32,000 annual deposit). Combined with Year 1 balance compounding at 12%, Year 2 ends at ₹2,84,368.',
+    'Final Year 10 outcome: Across 10 years, total invested capital reaches ₹19,12,491 and total projected corpus grows to ₹35,08,713 (₹15,96,222 in estimated gains).',
+  ],
   sections: [
     {
-      heading: 'Why Step-Up SIP Outperforms a Flat SIP',
+      heading: 'Mutual Fund Tax Rules in India (LTCG & STCG)',
       paragraphs: [
-        'A standard Systematic Investment Plan (SIP) assumes your monthly contribution stays frozen for 15 or 20 years. In reality, salaried professionals and business owners in India typically receive annual income increments of 8% to 12%. A Step-Up SIP (also called a Top-Up SIP) mirrors that income growth by automatically increasing your monthly investment by a fixed percentage every 12 months.',
-        'Consider an investor starting with ₹15,000 per month at an expected 12% annual return over 15 years. With a flat 0% step-up, total invested capital is ₹27,00,000 and the estimated corpus is roughly ₹75.69 Lakh. Simply adding a modest 10% annual step-up increases total invested capital to ₹57,19,047 and lifts the projected corpus to ₹1.30 Cr—nearly doubling long-term wealth without straining your Year 1 cash flow.',
-      ],
-    },
-    {
-      heading: 'Adjusting for 6% Inflation: Nominal vs. Real Wealth',
-      paragraphs: [
-        'Seeing ₹1.5 Cr or ₹3 Cr on a screen 20 years from now can create a money illusion. In India, long-term consumer and lifestyle inflation (especially healthcare, housing, and higher education) averages around 6% per annum. Toggling "Adjust for Inflation (6%)" discounts your future corpus back into today’s purchasing power so you can verify whether your target amount genuinely funds your goal.',
-        'If your retirement goal requires ₹1.5 Lakh per month in today’s terms, your inflation-adjusted SIP value—not the nominal headline number—is the right benchmark to track.',
-      ],
-    },
-    {
-      heading: 'Taxation of SIP Gains in India (LTCG & STCG)',
-      paragraphs: [
-        'Every monthly SIP instalment is treated as a separate purchase lot with its own holding period for capital gains tax. For equity-oriented mutual funds (at least 65% domestic equity), units held for more than 12 months qualify for Long-Term Capital Gains (LTCG) tax at 12.5% on gains exceeding ₹1,25,000 in a financial year (under revised Union Budget rules, without indexation).',
-        'Units redeemed within 12 months attract Short-Term Capital Gains (STCG) tax at 20%. For Debt Mutual Funds purchased on or after April 1, 2023, capital gains are taxed at your applicable income tax slab rate regardless of holding period. Investments in ELSS (Equity Linked Savings Scheme) mutual funds qualify for up to ₹1,50,000 deduction under Section 80C under the Old Tax Regime, subject to a 3-year lock-in per instalment.',
+        'Each monthly SIP instalment is treated as a separate purchase lot for capital gains taxation. For equity-oriented mutual funds (minimum 65% domestic equity), units held longer than 12 months qualify for Long-Term Capital Gains (LTCG) tax at 12.5% on aggregate annual gains exceeding ₹1,25,000. Units redeemed within 12 months attract Short-Term Capital Gains (STCG) tax at 20%.',
+        'For debt mutual funds acquired on or after April 1, 2023, gains are taxed at your income tax slab rate regardless of holding duration. ELSS mutual funds additionally offer up to ₹1,50,000 deduction under Section 80C under the Old Tax Regime with a 3-year lock-in per instalment.',
       ],
     },
   ],
@@ -34,161 +34,177 @@ export const STEP_UP_SIP_GUIDE: EditorialGuideData = {
     {
       question: 'Does a 10% step-up mean my SIP increases every month?',
       answer:
-        'No. Your monthly SIP stays fixed for all 12 months of a year, and steps up once every 12 months at the start of each new year.',
+        'No. Your monthly SIP remains constant for all 12 months of a year and steps up once every 12 months at the start of each new year.',
     },
     {
-      question: 'What is a realistic expected return % for equity SIPs in India?',
+      question: 'What is a realistic expected return percentage for equity SIPs in India?',
       answer:
-        'Historically, diversified Nifty 50 and flexi-cap equity funds over 10+ year rolling periods have delivered around 11%–13% CAGR. Using 12% for equity, 9%–10% for hybrid funds, and 6.5%–7.5% for debt funds keeps projections grounded.',
+        'Diversified Nifty 50 and flexi-cap equity funds over 10+ year rolling horizons have historically delivered around 11%–13% CAGR. Using 12% for equity and 9%–10% for hybrid funds keeps planning conservative.',
     },
     {
-      question: 'Can I modify or pause a Step-Up SIP mandate later?',
+      question: 'Why does toggling 6% inflation reduce both invested amount and final corpus?',
       answer:
-        'Yes. With modern e-mandates and UPI AutoPay on AMCs or platforms, you can pause, edit, or cap your annual step-up instruction whenever cash flows change.',
+        'Because future Year 10–15 stepped-up contributions are paid in future inflated Rupees. Discounting both contributions and maturity value by 6% annually compares everything consistently in today’s purchasing power.',
+    },
+    {
+      question: 'Can I pause or modify a Step-Up SIP mandate later?',
+      answer:
+        'Yes. Most AMCs and UPI AutoPay/e-NACH mandates allow you to pause, edit, or cap annual step-up instructions whenever your cash flow changes.',
     },
   ],
 };
 
 export const HOME_LOAN_EMI_GUIDE: EditorialGuideData = {
-  title: 'Home Loan EMI Math, Prepayment Strategy & Indian Tax Deductions',
-  formulaLabel: 'Standard Reducing-Balance EMI Formula',
+  title: 'Home Loan EMI Math, Prepayment Strategy & Indian Tax Rules',
+  whatItDoes:
+    'The Home Loan EMI & Prepayment Calculator computes your fixed monthly Equated Monthly Instalment (EMI) on a reducing-balance mortgage and models how extra monthly payments or annual lump-sum prepayments reduce total interest outgo and shorten your loan closure timeline.',
+  formulaLabel: 'Mathematical Formula & Variable Definitions',
   formulaExpression: 'EMI = [P × r × (1 + r)^n] / [(1 + r)^n - 1]',
-  formulaNotes:
-    'P is the principal loan amount, r is the monthly interest rate (annual rate ÷ 12 ÷ 100), and n is the total tenure in months. Every extra monthly payment or annual lump-sum prepayment reduces outstanding principal directly, cutting future interest outgo.',
+  formulaVariables: [
+    { symbol: 'P', meaning: 'Total home loan principal borrowed from the bank or HFC (in ₹).' },
+    { symbol: 'r', meaning: 'Monthly interest rate = Annual Interest Rate ÷ 12 ÷ 100.' },
+    { symbol: 'n', meaning: 'Total scheduled loan tenure in months (Tenure in Years × 12).' },
+    { symbol: 'Prepay', meaning: 'Extra monthly or annual lump-sum payment applied directly to reduce remaining principal P.' },
+  ],
+  exampleTitle: 'Step-by-Step Numerical Example',
+  exampleSteps: [
+    'Inputs: Loan principal P = ₹50,00,000, interest rate = 8.5% p.a. (r = 0.085 ÷ 12 = 0.0070833), and tenure = 20 years (n = 240 months).',
+    'Standard EMI calculation: [50,00,000 × 0.0070833 × (1.0070833)^240] ÷ [(1.0070833)^240 - 1] = ₹43,391 per month.',
+    'Baseline cost without prepayment: Total payment over 240 months is ₹1,04,13,879, meaning total interest equals ₹54,13,879.',
+    'Adding ₹5,000 extra per month + ₹50,000 annual lump-sum prepayment reduces remaining principal each cycle, closing the loan in 13 years 4 months (80 months earlier) and saving ₹20,24,234 in interest.',
+  ],
   sections: [
     {
-      heading: 'Why Early Prepayments Save Lakhs in Interest',
+      heading: 'Home Loan Tax Deductions & RBI Prepayment Rules',
       paragraphs: [
-        'Indian housing loans operate on a monthly reducing-balance schedule. During the initial 5 to 7 years of a 20-year mortgage, nearly 70%–80% of your monthly EMI goes toward servicing interest rather than reducing principal. For instance, on a ₹50 Lakh loan at 8.5% p.a. for 20 years, your EMI is ₹43,391 and total interest paid over the full tenure is ₹54,13,879—more than the principal borrowed.',
-        'Because interest is calculated purely on the remaining principal each month, even small prepayments early in the tenure create outsized savings. Paying just ₹5,000 extra per month or putting your annual bonus of ₹1,00,000 toward principal reduction can trim 5 to 8 years off your loan and save ₹18 Lakh to ₹28 Lakh in interest.',
-      ],
-    },
-    {
-      heading: 'Tenure Reduction vs. EMI Reduction on Prepayment',
-      paragraphs: [
-        'When you make a part-prepayment, Indian banks typically offer two options: keep the EMI constant and reduce the remaining tenure, or keep the tenure constant and reduce the monthly EMI. Mathematically, keeping the EMI unchanged and reducing tenure maximizes interest savings because principal continues to shrink at an accelerated pace.',
-        'Under Reserve Bank of India (RBI) guidelines, banks and HFCs cannot levy prepayment or foreclosure penalties on floating-rate home loans availed by individual borrowers for non-business purposes.',
-      ],
-    },
-    {
-      heading: 'Home Loan Tax Benefits in India (Old vs. New Regime)',
-      paragraphs: [
-        'Under the Old Tax Regime, borrowers with a self-occupied home loan can claim up to ₹1,50,000 per financial year on principal repayment under Section 80C (shared within the overall ₹1.5L 80C limit) and up to ₹2,00,000 per year on home loan interest under Section 24(b). For a let-out property, interest deduction is subject to the ₹2,00,000 set-off cap against salary/other income.',
-        'Under the New Tax Regime (the default tax regime from FY 2023–24 onwards), Section 80C and Section 24(b) deductions for self-occupied properties are not available. Consequently, if you file under the New Tax Regime, your effective borrowing cost equals the full bank interest rate—making aggressive prepayment even more attractive compared to post-tax debt returns.',
+        'Under Reserve Bank of India (RBI) rules, banks and housing finance companies cannot charge prepayment or foreclosure penalties on floating-rate home loans issued to individual borrowers. Keeping your EMI unchanged and reducing tenure maximizes interest savings.',
+        'Under the Old Tax Regime, self-occupied homeowners can claim up to ₹1,50,000/year on principal repayment under Section 80C and up to ₹2,00,000/year on interest under Section 24(b). Under the New Tax Regime, self-occupied home loan interest and principal deductions are not available, making prepayment an immediate guaranteed post-tax return equal to your loan rate.',
       ],
     },
   ],
   faqs: [
     {
-      question: 'Should I prepay my home loan or invest the surplus in a mutual fund SIP?',
+      question: 'Should I choose tenure reduction or EMI reduction when prepaying?',
       answer:
-        'Compare your post-tax loan interest rate against expected post-tax investment returns. Under the New Tax Regime, an 8.5% home loan costs a guaranteed 8.5% post-tax. If you are risk-averse or have less than 5 years to retirement, prepaying delivers a risk-free 8.5% return; long-horizon investors comfortable with equity volatility may split surplus between prepayment and SIPs.',
+        'Tenure reduction almost always saves significantly more interest because your monthly principal repayment pace remains elevated.',
     },
     {
-      question: 'Are there prepayment charges on floating-rate home loans in India?',
+      question: 'Are floating-rate home loan prepayments free of penalty in India?',
       answer:
-        'No. RBI mandates zero prepayment or foreclosure charges on floating-rate term loans sanctioned to individual borrowers. Fixed-rate loans may carry a 2%–3% prepayment fee depending on your lender agreement.',
+        'Yes. RBI prohibits prepayment or foreclosure charges on floating-rate term loans sanctioned to individual borrowers for non-business purposes.',
     },
     {
-      question: 'When is the best time in a year to make an annual lump-sum prepayment?',
+      question: 'Should I prepay my 8.5% home loan or invest surplus cash in equity SIPs?',
       answer:
-        'The earlier the better. Making your lump-sum payment immediately after receiving an annual bonus rather than waiting until March saves extra months of compounding interest on that principal.',
+        'Under the New Tax Regime, an 8.5% loan costs a guaranteed 8.5% post-tax. Risk-averse borrowers or those nearing retirement benefit from guaranteed prepayment savings, while long-horizon investors may split surplus between prepayments and SIPs.',
+    },
+    {
+      question: 'When during the year should I make an annual lump-sum prepayment?',
+      answer:
+        'As early in the year as possible—for example, immediately upon receiving an annual bonus—so you stop interest accrual on that principal for the remaining months.',
     },
   ],
 };
 
 export const PPF_GUIDE: EditorialGuideData = {
-  title: 'Public Provident Fund (PPF) Rules, 5-Year Extensions & EEE Tax Status',
-  formulaLabel: 'Annual PPF Compounding Formula',
-  formulaExpression: 'Maturity Value = P × [((1 + i)^n - 1) / i] × (1 + i)',
-  formulaNotes:
-    'P is the annual contribution (₹500 to ₹1,50,000 per FY), i is the annual government interest rate (7.1% = 0.071), and n is the tenure in years (minimum 15 years, extendable in 5-year blocks). Assumes deposits are made before the 5th of April each financial year.',
+  title: 'Public Provident Fund (PPF) Rules, 5-Year Extensions & EEE Status',
+  whatItDoes:
+    'The PPF Calculator projects the tax-free maturity corpus of a Government of India Public Provident Fund account across the mandatory 15-year lock-in period and optional 5-year extension blocks (20, 25, 30+ years), separating cumulative principal deposits from compounded sovereign interest.',
+  formulaLabel: 'Mathematical Formula & Variable Definitions',
+  formulaExpression: 'FV = P × [((1 + i)^n - 1) / i] × (1 + i)',
+  formulaVariables: [
+    { symbol: 'P', meaning: 'Annual PPF deposit (minimum ₹500, statutory maximum ₹1,50,000 per financial year).' },
+    { symbol: 'i', meaning: 'Annual PPF interest rate in decimal (default 7.1% p.a. = 0.071).' },
+    { symbol: 'n', meaning: 'Investment tenure in years (15-year lock-in base, extendable in 5-year blocks).' },
+    { symbol: 'FV', meaning: 'Tax-free maturity value assuming deposits are made before April 5 each FY.' },
+  ],
+  exampleTitle: 'Step-by-Step Numerical Example',
+  exampleSteps: [
+    'Inputs: Yearly deposit P = ₹1,50,000 deposited before April 5 each year, interest rate i = 7.1% (0.071), and tenure n = 15 years.',
+    'Year 1: Opening balance ₹0 + ₹1,50,000 deposit earns 7.1% = ₹10,650 interest → Closing balance = ₹1,60,650.',
+    'Year 2: (₹1,60,650 + ₹1,50,000) × 7.1% = ₹22,056 interest → Closing balance = ₹3,32,706.',
+    'Year 15 Maturity: Total deposited equals ₹22,50,000 and total compounded tax-free interest reaches ₹18,18,209, producing a maturity corpus of ₹40,68,209.',
+  ],
   sections: [
     {
-      heading: 'How PPF Interest Is Calculated in India',
+      heading: 'Triple Tax Exemption (EEE) & Extension Rules',
       paragraphs: [
-        'The Public Provident Fund (PPF) is a sovereign-backed long-term savings scheme managed by the Government of India. While the interest rate is reviewed quarterly by the Ministry of Finance (currently 7.1% p.a.), interest is calculated monthly on the lowest balance in your account between the close of the 5th day and the last day of each calendar month, and credited once a year on March 31.',
-        'To earn full-year interest on a lump-sum annual contribution, seasoned savers deposit their ₹1,50,000 before April 5 of the new financial year. If you deposit monthly, making transfers on or before the 5th of each month ensures that month’s deposit earns interest immediately.',
-      ],
-    },
-    {
-      heading: '15-Year Lock-In & 5-Year Extension Blocks',
-      paragraphs: [
-        'A PPF account matures after 15 full financial years following the year of account opening (effectively 16 years if opened mid-year). At maturity, you have three options: withdraw the entire corpus tax-free, extend the account for a 5-year block without fresh contributions while continuing to earn 7.1% interest, or extend for 5-year blocks with fresh contributions (Form H must be submitted within 1 year of maturity).',
-        'Extending in 5-year blocks unlocks the steepest phase of compounding. Contributing ₹1,50,000 annually for 15 years yields ₹40.68 Lakh, whereas extending with contributions to 25 years builds over ₹1.03 Crore—where nearly ₹65 Lakh is pure tax-free interest.',
-      ],
-    },
-    {
-      heading: 'Triple Tax Exemption (EEE) Advantage',
-      paragraphs: [
-        'PPF remains one of the rare Exempt-Exempt-Exempt (EEE) instruments in India. First, contributions up to ₹1,50,000 per financial year qualify for deduction under Section 80C (Old Tax Regime). Second, annual interest earned is 100% exempt from income tax every year—even under the New Tax Regime. Third, the entire maturity proceeds and partial withdrawals after Year 7 are completely tax-free.',
-        'Because of its sovereign guarantee and tax-free 7.1% return (equivalent to ~10.14% pre-tax FD return for a 30% tax-bracket individual), PPF serves as an ideal fixed-income anchor alongside equity mutual funds.',
+        'PPF enjoys Exempt-Exempt-Exempt (EEE) status in India. Deposits up to ₹1,50,000 per financial year qualify for Section 80C deduction under the Old Tax Regime. Annual interest and the final maturity corpus remain 100% tax-free under Section 10(11) in both Old and New Tax Regimes.',
+        'At the end of 15 full financial years, you may withdraw the corpus, extend for 5-year blocks without fresh deposits, or submit Form H within one year of maturity to extend in 5-year blocks with fresh contributions.',
       ],
     },
   ],
   faqs: [
     {
-      question: 'What is the maximum annual deposit allowed in a PPF account?',
+      question: 'What is the maximum annual deposit permitted in a PPF account?',
       answer:
-        'You can deposit between ₹500 and ₹1,50,000 per financial year across your own PPF account and any minor child’s PPF account where you are the guardian combined.',
+        'You can deposit between ₹500 and ₹1,50,000 per financial year combined across your own PPF account and any minor child’s account where you are the guardian.',
     },
     {
-      question: 'Is PPF interest still tax-free if I choose the New Tax Regime?',
+      question: 'Why does depositing before the 5th of the month matter in PPF?',
       answer:
-        'Yes. While you cannot claim the Section 80C deduction on deposits under the New Tax Regime, the annual interest earned and final maturity corpus remain 100% tax-free under Section 10(11).',
+        'PPF interest is computed monthly on the lowest balance between the close of the 5th day and the end of the month. Depositing on or before April 5 (or the 5th of each month) ensures that contribution earns interest for that month.',
     },
     {
-      question: 'Can I withdraw money before the 15-year maturity?',
+      question: 'Is PPF interest tax-free even under the New Tax Regime?',
       answer:
-        'Partial withdrawals (up to 50% of the eligible prior balance) are permitted from the 7th financial year onwards. Premature closure is allowed after 5 years only for specific conditions like serious illness or higher education with a 1% interest penalty.',
+        'Yes. Although Section 80C deductions do not apply under the New Tax Regime, annual PPF interest and final maturity proceeds remain 100% exempt from tax.',
+    },
+    {
+      question: 'Can I make partial withdrawals before completing 15 years?',
+      answer:
+        'Yes, partial withdrawals up to 50% of the eligible prior balance are allowed starting from the 7th financial year.',
     },
   ],
 };
 
 export const GRATUITY_GUIDE: EditorialGuideData = {
   title: 'Indian Gratuity Calculation Formula, 5-Year Rule & Tax Exemption',
-  formulaLabel: 'Payment of Gratuity Act, 1972 Formula',
-  formulaExpression: 'Gratuity = (Last Drawn Basic Salary + DA) × (15 / 26) × Completed Years',
-  formulaNotes:
-    'For employees covered under the Payment of Gratuity Act, 1972, a month is counted as 26 working days (excluding Sundays), and 15 days’ wages are paid for every completed year of service. Any fractional service exceeding 6 months is rounded up to the next full year.',
+  whatItDoes:
+    'The Gratuity Calculator determines your statutory retirement or separation payout under the Payment of Gratuity Act, 1972. It applies the 15/26 working-day multiplier, enforces the greater-than-6-months rounding rule, checks the 5-year service eligibility threshold, and splits the payout into tax-free and taxable portions under Section 10(10).',
+  formulaLabel: 'Mathematical Formula & Variable Definitions',
+  formulaExpression: 'Gratuity = (Basic + DA) × (15 / 26) × Completed Years',
+  formulaVariables: [
+    { symbol: 'Basic + DA', meaning: 'Last drawn monthly Basic Salary plus Dearness Allowance (excludes HRA and bonuses).' },
+    { symbol: '15 / 26', meaning: '15 days’ wages calculated on a 26-working-day statutory month.' },
+    { symbol: 'Completed Years', meaning: 'Continuous service years; additional months > 6 round up by 1 year (≤ 6 months are ignored).' },
+  ],
+  exampleTitle: 'Step-by-Step Numerical Example',
+  exampleSteps: [
+    'Inputs: Last drawn Basic + DA = ₹52,000/month and service tenure = 7 years and 8 months.',
+    'Apply > 6 months rounding rule: Because 8 months is strictly greater than 6, completed years round up from 7 to 8 years.',
+    'Compute statutory payout: ₹52,000 × (15 ÷ 26) × 8 = ₹30,000 × 8 = ₹2,40,000.',
+    'Check tax exemption: Because ₹2,40,000 is below the ₹20,00,000 lifetime limit under Section 10(10), the entire ₹2,40,000 gratuity is 100% tax-free.',
+  ],
   sections: [
     {
-      heading: 'Understanding the 15/26 Factor and Rounding Rule',
+      heading: '5-Year Eligibility & Section 10(10) Tax Exemption',
       paragraphs: [
-        'Gratuity is a statutory retirement and loyalty benefit paid by employers to employees who render continuous service. Under the Payment of Gratuity Act, 1972—which applies to factories, mines, shops, and establishments employing 10 or more persons—the formula uses 15/26 instead of 15/30 because 26 represents standard monthly working days, giving employees a higher payout.',
-        'Crucially, "Last Drawn Salary" includes only Basic Pay and Dearness Allowance (DA) (plus commission on sales if fixed as a percentage), not HRA, special allowances, or bonuses. When calculating Completed Years of Service, if your additional months exceed 6 months (for example, 7 years and 7 months), it rounds up to 8 years. Exactly 6 months or less (e.g., 7 years and 6 months) stays at 7 years.',
-      ],
-    },
-    {
-      heading: 'The 5-Year Continuous Service Eligibility Rule',
-      paragraphs: [
-        'To become eligible for statutory gratuity, an employee must complete at least 5 years of continuous service with the same employer. However, the 5-year requirement is waived if termination occurs due to death or permanent disablement caused by accident or disease.',
-        'Judicial precedents in India (including Madras High Court interpretations around 240 working days in the fifth year) have recognized employees who completed 4 years and 240 days (~4 years 8 months) in certain cases, though standard HR payroll policies strictly enforce 5 full years unless employer policy is more generous.',
-      ],
-    },
-    {
-      heading: 'Gratuity Tax Exemption Limits (Section 10(10))',
-      paragraphs: [
-        'For Central and State Government employees, the entire gratuity received upon retirement or resignation is 100% tax-free. For private-sector employees covered under the Payment of Gratuity Act, gratuity is tax-exempt under Section 10(10)(ii) of the Income Tax Act up to the lowest of: (1) Actual gratuity received, (2) Statutory formula amount (15/26 × Basic+DA × Completed Years), or (3) ₹20,00,000 lifetime cumulative limit.',
-        'Any gratuity paid above ₹20,00,000 (or above the statutory formula if an employer pays ex-gratia) is added to your "Income from Salary" and taxed at your applicable income tax slab rate under both Old and New Tax Regimes.',
+        'Under the Payment of Gratuity Act, 1972, employees must complete at least 5 years of continuous service with an employer to qualify for statutory gratuity (waived only in cases of death or permanent disablement).',
+        'For Central and State Government employees, gratuity is 100% tax-exempt. For private-sector employees covered under the Act, gratuity is tax-free under Section 10(10)(ii) up to a cumulative lifetime cap of ₹20,00,000; any excess is taxed at your applicable income tax slab rate.',
       ],
     },
   ],
   faqs: [
     {
-      question: 'Are allowances like HRA, LTA, or conveyance included in gratuity calculation?',
+      question: 'How does the greater-than-6-months rounding rule work?',
       answer:
-        'No. Statutory gratuity is computed strictly on Basic Salary plus Dearness Allowance (DA). Allowances such as HRA, medical, special allowance, and performance bonuses are excluded.',
+        'If your service is 7 years and 6 months, completed years stay 7. If your service is 7 years and 7 months (strictly more than 6 months), it rounds up to 8 years.',
     },
     {
-      question: 'Is the ₹20 Lakh gratuity tax exemption per job or a lifetime limit?',
+      question: 'Are HRA, LTA, or performance bonuses included in gratuity?',
       answer:
-        'The ₹20,00,000 exemption under Section 10(10) is a cumulative lifetime limit across all employers you receive gratuity from during your career.',
+        'No. Statutory gratuity uses only Basic Pay plus Dearness Allowance (DA), excluding HRA, conveyance, special allowances, and variable bonuses.',
+    },
+    {
+      question: 'Is the ₹20 Lakh tax exemption per employer or a lifetime limit?',
+      answer:
+        'The ₹20,00,000 exemption under Section 10(10) is a cumulative lifetime limit across all employers from whom you receive gratuity.',
     },
     {
       question: 'What if my employer is not covered under the Payment of Gratuity Act?',
       answer:
-        'For employees not covered under the Act, employers use 15/30 instead of 15/26, take the 10-month average Basic + DA prior to retirement, and do not round up fractional years exceeding 6 months.',
+        'Non-covered employers use 15/30 instead of 15/26, average the last 10 months of Basic + DA, and do not round up partial years exceeding 6 months.',
     },
   ],
 };

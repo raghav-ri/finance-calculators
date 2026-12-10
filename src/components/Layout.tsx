@@ -15,8 +15,8 @@ const CALCULATOR_LINKS = [
 ];
 
 const LEGAL_LINKS = [
-  { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/about', label: 'About Us' },
+  { to: '/contact', label: 'Contact Us' },
   { to: '/privacy-policy', label: 'Privacy Policy' },
   { to: '/disclaimer', label: 'Disclaimer' },
 ];
@@ -184,8 +184,8 @@ export function Layout({ children }: LayoutProps) {
 
           <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[#E2E8F0] pt-6 text-xs text-[#64748B] sm:flex-row sm:items-center">
             <p>
-              © {new Date().getFullYear()} RupeeLedger. All calculations run locally in your
-              browser for educational purposes only.
+              © {new Date().getFullYear()} Finance Calculator (finance-calcultor.bond) •
+              RupeeLedger. Calculations run locally in your browser for educational purposes only.
             </p>
             <p className="tabular-nums">Indian Numbering Standard (en-IN)</p>
           </div>

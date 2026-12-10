@@ -2,6 +2,11 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { AdSlot } from './AdSlot';
 
+export interface FormulaVariable {
+  symbol: string;
+  meaning: string;
+}
+
 export interface EditorialSection {
   heading: string;
   paragraphs: string[];
@@ -14,9 +19,12 @@ export interface FaqItem {
 
 export interface EditorialGuideData {
   title: string;
+  whatItDoes: string;
   formulaLabel: string;
   formulaExpression: string;
-  formulaNotes: string;
+  formulaVariables: FormulaVariable[];
+  exampleTitle: string;
+  exampleSteps: string[];
   sections: EditorialSection[];
   faqs: FaqItem[];
 }
@@ -31,31 +39,62 @@ export function EditorialGuide({ guide }: EditorialGuideProps) {
   return (
     <section className="mt-10 border-t border-[#E2E8F0] pt-8">
       <div className="grid gap-8 lg:grid-cols-12">
-        {/* Main Editorial Article (~500+ words) */}
+        {/* Main Editorial Educational Guide */}
         <article className="space-y-6 lg:col-span-8">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#059669]">
-              Methodology &amp; Tax Guide
+              Educational Guide &amp; Methodology
             </span>
             <h2 className="mt-1 text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
               {guide.title}
             </h2>
           </div>
 
-          {/* Formula Reference Card */}
-          <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
-              {guide.formulaLabel}
-            </p>
-            <p className="tabular-nums mt-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 font-mono text-sm font-semibold text-[#0F172A]">
-              {guide.formulaExpression}
-            </p>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
-              {guide.formulaNotes}
+          {/* (a) What This Calculator Does */}
+          <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+            <h3 className="text-base font-bold text-[#0F172A] sm:text-lg">
+              What This Calculator Does
+            </h3>
+            <p className="mt-2.5 text-sm leading-7 text-[#475569] sm:text-[15px]">
+              {guide.whatItDoes}
             </p>
           </div>
 
-          {/* Editorial Sections */}
+          {/* (b) Mathematical Formula & Variable Definitions */}
+          <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+            <h3 className="text-base font-bold text-[#0F172A] sm:text-lg">
+              {guide.formulaLabel}
+            </h3>
+            <p className="tabular-nums mt-3 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 font-mono text-sm font-semibold text-[#0F172A]">
+              {guide.formulaExpression}
+            </p>
+            <dl className="mt-4 space-y-2 text-sm text-[#475569]">
+              {guide.formulaVariables.map((item) => (
+                <div key={item.symbol} className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                  <dt className="shrink-0 font-mono text-xs font-bold text-[#0F172A] sm:min-w-[84px] sm:pt-0.5">
+                    {item.symbol} =
+                  </dt>
+                  <dd className="leading-relaxed">{item.meaning}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* (c) Step-by-Step Numerical Example */}
+          <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+            <h3 className="text-base font-bold text-[#0F172A] sm:text-lg">
+              {guide.exampleTitle}
+            </h3>
+            <ol className="mt-3 list-decimal space-y-2.5 pl-5 text-sm leading-6 text-[#475569] sm:text-[15px]">
+              {guide.exampleSteps.map((step, idx) => (
+                <li key={idx} className="tabular-nums">
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Tax & Practical Planning Notes */}
           <div className="space-y-6 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
             {guide.sections.map((section) => (
               <div key={section.heading} className="space-y-2.5">
@@ -74,7 +113,7 @@ export function EditorialGuide({ guide }: EditorialGuideProps) {
             ))}
           </div>
 
-          {/* Accordion FAQ Section */}
+          {/* (d) Accordion FAQ Section */}
           <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
             <h3 className="text-lg font-bold text-[#0F172A]">
               Frequently Asked Questions
@@ -121,10 +160,10 @@ export function EditorialGuide({ guide }: EditorialGuideProps) {
                 Editorial Standards
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-[#475569]">
-                All figures on RupeeLedger are computed strictly client-side in your
-                browser using standard Indian banking and statutory conventions. Tax
-                slabs and government rates (such as PPF 7.1% p.a. and Gratuity ₹20 Lakh
-                exemption) are kept updated for Indian FY 2025–26 / 2026–27 planning.
+                All figures on Finance Calculator (finance-calcultor.bond) are computed
+                strictly client-side in your browser using standard Indian banking and
+                statutory conventions. Government rates (such as PPF 7.1% p.a. and
+                Gratuity ₹20 Lakh exemption) reflect Indian FY 2025–26 / 2026–27 rules.
               </p>
             </div>
           </div>
